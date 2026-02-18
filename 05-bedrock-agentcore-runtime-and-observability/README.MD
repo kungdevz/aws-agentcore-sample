@@ -59,3 +59,50 @@ Inbound Auth, powered by Amazon Bedrock AgentCore Identity, controls who can acc
 - Allowed Audiences: List of valid audience values your tokens should contain
 - Allowed Clients: List of client identifiers that can access this agent
 
+## What is Bedrock AgentCore Observability?
+
+AgentCore Observability helps you trace, debug, and monitor agent performance in production environments. It offers detailed visualizations of each step in the agent workflow, enabling you to inspect an agent's execution path, audit intermediate outputs, and debug performance bottlenecks and failures.
+
+AgentCore Observability gives you real-time visibility into agent operational performance through access to dashboards powered by Amazon CloudWatch and telemetry for key metrics such as session count, latency, duration, token usage, and error rates. Rich metadata tagging and filtering simplify issue investigation and quality maintenance at scale. AgentCore emits telemetry data in standardized OpenTelemetry (OTEL)-compatible format, enabling you to easily integrate it with your existing monitoring and observability stack.
+
+When you use agent frameworks like <bold>Strands</bold>, <bold>LangChain</bold>, or <bold>CrewAI</bold> with supported third-party instrumentation libraries, the framework itself comes with built in support for OTEL and GenAI semantic conventions, and it can also be instrumented with an auto-instrumentation package such as opentelemetry-instrument-langchain. It is also possible to send Generative AI semantic conventions telemetry and spans by defining a custom tracer. AgentCore supports use of the following instrumentation libraries in your agent framework:
+
+- OpenInference
+- Openllmetry
+- OpenLit
+- Traceloop
+To add ADOT support and enable AgentCore observability, follow the steps in the following procedure.
+
+## Add observability to your AgentCore agent
+
+1. Ensure that your framework is configured to emit traces. For example, in the Strands framework, the tracer object must be configured to instruct Strands to emit Open Telemetry (OTEL) logs.
+2. Add the ADOT SDK and boto3 to your agent's dependencies. For Python, add the following to your requirements.txt file:
+
+```
+aws-opentelemetry-distro>=0.10.0
+boto3
+```
+
+Alternatively, you can install the dependencies directly:
+
+```
+pip install aws-opentelemetry-distro>=0.10.0 boto3
+```
+
+3. Execute your agent code using the OpenTelemetry auto-instrumentation command:
+
+```
+opentelemetry-instrument python my_agent.py
+```
+
+This auto-instrumentation approach automatically adds the SDK to the Python path. You may already be using this approach as part of your standard OpenTelemetry implementation.
+
+For containerized environment (such as docker) add the following command:
+
+```
+CMD ["opentelemetry-instrument", "python", "main.py"]
+```
+
+When using ADOT, in order to propagate session id correctly, define the X-Amzn-Bedrock-AgentCore-Runtime-Session-Id in the request header. ADOT then sets the session_id correctly in the downstream headers.
+
+To propoagate a trace ID, invoke the AgentCore runtime with the parameter traceId=<traceId> set.
