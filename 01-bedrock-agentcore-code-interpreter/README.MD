@@ -1,9 +1,8 @@
-# Lab 1	Code Interpreter Integration.
+# Lab 1: Code Interpreter Integration.
 
 ## Objective
 
 Learn how to integrate Strands Agents with Bedrock AgentCore Code Interpreter for dynamic code execution capabilities.
-In this lab, you will learn how to integrate Strands Agents with Amazon Bedrock AgentCore Code Interpreter to create AI agents capable of executing Python code dynamically and safely within the managed code interpreter environment. You'll start by testing the default sandboxed Code Interpreter for basic mathematical operations, then create a custom Code Interpreter with public network access to perform advanced tasks like stock price retrieval using external APIs.
 
 ## What is Bedrock AgentCore Code Interpreter?
 
@@ -22,3 +21,7 @@ The AgentCore Code Interpreter enhances agent development in the following ways:
 - Long execution duration support: The Code Interpreter tool provides support for a default execution time of 15 minutes, which can be extended for up to eight hours.
 - Handles structured data: Processes CSV, Excel, JSON, and other data formats, and performs data cleaning, and analysis.
 - Enables complex workflows: Allows multi-step problem solving that combines reasoning with computation and facilitates iterative development and debugging.
+
+## Introduction
+
+In this lab, you will learn how to integrate Strands Agents with Amazon Bedrock AgentCore Code Interpreter to create AI agents capable of executing Python code dynamically and safely within the managed code interpreter environment. You'll start by testing the default sandboxed Code Interpreter for basic mathematical operations, then create a custom Code Interpreter with public network access to perform advanced tasks like stock price retrieval using external APIs.
